@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Каталог на производи</title>
+  <title>Шурбе Стил — Каталог и контакт</title>
   <style>
     :root {
-      --bg: #f5f7fa;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #18202c;
-      --muted: #5a6778;
-      --accent: #0f52ba;
-      --accent-hover: #0b3d8c;
-      --border: #dfe5ee;
-      --ok: #137333;
-      --ok-bg: #e6f4ea;
+      --text: #1e293b;
+      --muted: #64748b;
+      --red: #c81e1e;
+      --blue: #0f52ba;
+      --border: #cbd5e1;
+      --soft: #f8fafc;
+      --ok: #15803d;
     }
 
     * { box-sizing: border-box; }
@@ -24,267 +24,779 @@
       font-family: Arial, Helvetica, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      font-size: 13px;
     }
 
-    header {
-      background: #111827;
-      color: #fff;
-      padding: 24px 16px;
+    .topbar {
+      background: #ffffff;
+      border-bottom: 3px solid var(--red);
+      padding: 10px 14px;
     }
 
-    .container {
-      max-width: 1120px;
+    .topbar-inner {
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 26px;
-    }
-
-    header p {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 14px;
-    }
-
-    .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin: 20px 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .controls input,
-    .controls select {
-      padding: 10px 12px;
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--red);
+      color: #fff;
+      font-weight: bold;
+      font-size: 19px;
+      padding: 6px 12px;
+      border-radius: 5px;
+    }
+
+    .brand-info {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .top-link {
+      background: var(--soft);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      font-size: 14px;
       color: var(--text);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
-    .controls input {
-      flex: 1 1 260px;
+    .top-link.active-tab {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-      padding-bottom: 40px;
+    .cart-top-btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
+    .toolbar-wrap {
+      background: #e2e8f0;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+    }
+
+    .toolbar {
+      max-width: 1240px;
+      margin: 0 auto;
       display: flex;
-      flex-direction:甘;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .top-row {
-      display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
       font-size: 12px;
     }
 
-    .cat {
+    .toolbar input,
+    .toolbar select {
+      padding: 6px 9px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      background: #fff;
+      font-size: 12.5px;
+    }
+
+    .toolbar input {
+      flex: 1 1 230px;
+    }
+
+    .breadcrumb-wrap {
+      max-width: 1240px;
+      margin: 10px auto 0;
+      padding: 0 14px;
+    }
+
+    .breadcrumb {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 7px 10px;
+      font-size: 12px;
       color: var(--muted);
+    }
+
+    .breadcrumb strong {
+      color: var(--text);
+    }
+
+    .layout {
+      max-width: 1240px;
+      margin: 10px auto 36px;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .sidebar-title {
+      background: var(--red);
+      color: #fff;
       font-weight: bold;
+      font-size: 12.5px;
+      padding: 9px 12px;
       text-transform: uppercase;
     }
 
-    .stock {
-      background: var(--ok-bg);
-      color: var(--ok);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: bold;
-    }
-
-    .title {
-      margin: 6px 0 4px;
-      font-size: 17px;
-    }
-
-    .sku {
+    .cat-btn {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #e2e8f0;
+      background: #fff;
+      color: var(--text);
+      padding: 8px 10px;
+      text-align: left;
       font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .desc {
-      margin: 0;
-      font-size: 14px;
-      color: #334155;
-    }
-
-    .bottom-row {
+      cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
+    }
+
+    .cat-btn.sub {
+      padding-left: 20px;
+      background: #f8fafc;
+      font-size: 11.5px;
+    }
+
+    .cat-btn:hover {
+      background: #fef2f2;
+      color: var(--red);
+    }
+
+    .cat-btn.active {
+      background: var(--red);
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
     }
 
-    .price {
-      font-size: 18px;
-      font-weight: bold;
-      color: var(--text);
+    .product-list.grid-mode {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
     }
 
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 13px;
+    .row-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 95px 1fr 145px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .product-list.grid-mode .row-item {
+      grid-template-columns: 1fr;
+    }
+
+    .item-img {
+      width: 95px;
+      height: 75px;
+      object-fit: contain;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      background: #fff;
+      padding: 4px;
+    }
+
+    .product-list.grid-mode .item-img {
+      width: 100%;
+      height: 130px;
+    }
+
+    .item-name {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .item-desc {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11.5px;
+    }
+
+    .in-stock {
+      color: var(--ok);
+      font-weight: bold;
+    }
+
+    .item-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      border-left: 1px solid #e2e8f0;
+      padding-left: 10px;
+    }
+
+    .product-list.grid-mode .item-right {
+      border-left: none;
+      border-top: 1px solid #e2e8f0;
+      padding-left: 0;
+      padding-top: 8px;
+      align-items: stretch;
+    }
+
+    .item-price {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--blue);
+    }
+
+    .order-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .qty-input {
+      width: 44px;
+      padding: 4px 6px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .add-row-btn {
+      background: #e2e8f0;
+      border: 1px solid #94a3b8;
+      color: #0f172a;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11.5px;
       font-weight: bold;
       cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
     }
 
-    .btn:hover {
-      background: var(--accent-hover);
+    .add-row-btn:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
     }
 
-    .empty {
-      background: #fff;
+    .contact-panel {
+      display: none;
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
-      text-align: center;
-      color: var(--muted);
-      grid-column: 1 / -1;
+      border-radius: 4px;
+      padding: 18px;
+    }
+
+    .contact-panel.active {
+      display: block;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .contact-box {
+      background: var(--soft);
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 12px;
+    }
+
+    .contact-box h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: #0f172a;
+    }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 6px;
+      max-width: 520px;
+      width: 100%;
+      padding: 16px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 780px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .row-item {
+        grid-template-columns: 78px 1fr;
+      }
+
+      .item-right {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+        padding-left: 0;
+        padding-top: 8px;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>Онлајн каталог на производи</h1>
-      <p>Преглед на артикли, карактеристики и брз контакт за понуда или нарачка</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand-badge">ШУРБЕ СТИЛ</div>
+        <div class="brand-info">
+          Алати · Електрика · Водовод · Железарија · Фабрички спакувани бои и лакови · Битола (Новиот пазар)
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="top-link active-tab" id="tabCatalogBtn">Каталог</button>
+        <button class="top-link" id="tabContactBtn">Контакт и локација</button>
+        <a class="top-link" id="phoneTopBtn" href="tel:+38970769970">Повик</a>
+        <button class="cart-top-btn" id="openCartBtn">Корпа (<span id="cartTotalQty">0</span>)</button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="controls">
-      <input type="text" id="searchInput" placeholder="Пребарај по назив, опис или шифра..." />
-      <select id="categorySelect">
-        <option value="ALL">Сите категории</option>
+  <div class="toolbar-wrap" id="toolbarSection">
+    <div class="toolbar">
+      <strong>ПРЕБАРУВАЊЕ:</strong>
+      <input type="text" id="searchInput" placeholder="Пиши овде назив, шифра или опис..." />
+      <span>Прикажи:</span>
+      <select id="viewModeSelect">
+        <option value="list">Листа</option>
+        <option value="grid">Картички</option>
+      </select>
+      <span>Подреди по:</span>
+      <select id="sortBySelect">
+        <option value="sku">Шифра</option>
+        <option value="priceAsc">Цена: од пониска</option>
+        <option value="priceDesc">Цена: од повисока</option>
+        <option value="name">Назив (А–Ш)</option>
       </select>
     </div>
+  </div>
 
-    <div id="catalogGrid" class="grid"></div>
-  </main>
+  <div class="breadcrumb-wrap">
+    <div class="breadcrumb" id="breadcrumbBar">
+      ВО КАТЕГОРИЈА: <strong>Сите Категории</strong> → <strong id="currentCatLabel">Сите категории</strong>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">☰ Категории</div>
+      <div id="categoryMenu"></div>
+    </aside>
+
+    <main>
+      <div class="product-list" id="productList"></div>
+
+      <section class="contact-panel" id="contactPanel">
+        <h2 style="margin:0 0 6px; font-size:17px;">Шурбе Стил — Контакт и локација</h2>
+        <p style="margin:0; color:var(--muted);">
+          Продажба на алати, електрика, водоводни материјали, железарија и фабрички спакувани бои и лакови.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h4>Локација</h4>
+            <div>Град: <strong>Битола</strong></div>
+            <div>Реон: <strong>Новиот пазар</strong></div>
+            <div style="margin-top:8px;">
+              <a class="top-link" target="_blank" rel="noopener"
+                 href="https://www.google.com/maps/search/?api=1&query=Bitola+Noviot+Pazar">
+                Отвори во Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <h4>Телефон и пораки</h4>
+            <div>Телефон: <strong id="contactPhoneText">070 769 970</strong></div>
+            <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;">
+              <a class="cart-top-btn" id="contactCallBtn" href="tel:+38970769970" style="text-decoration:none;">
+                Повикај веднаш
+              </a>
+              <button class="top-link" id="copyPhoneBtn">Копирај број</button>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <h4>Асортиман</h4>
+            <div>• Алати и прибор</div>
+            <div>• Електроинсталациони материјали</div>
+            <div>• Водоводни материјали и железарија</div>
+            <div>• Фабрички спакувани бои и лакови</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-bg" id="cartModal">
+    <div class="modal-card">
+      <h3 style="margin:0 0 10px;">Листа за понуда / нарачка</h3>
+      <div id="cartLines"></div>
+      <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
+        <button class="top-link" id="copyListBtn">Копирај листа</button>
+        <a class="cart-top-btn" id="viberSendBtn" target="_blank" rel="noopener" style="text-decoration:none;">Прати на Viber</a>
+        <button class="top-link" id="closeCartBtn">Затвори</button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    // Замени ги со твои реални артикли, цени и контакт телефон/е-пошта
-    const CONTACT_PHONE = "+38970000000";
+    const PHONE_DIGITS = "38970769970";
+    const PHONE_TEXT = "070 769 970";
 
+    const categoryTree = [
+      { name: "Сите категории", isSub: false },
+      { name: "Алати и прибор", isSub: false },
+      { name: "Електрични алати", isSub: true },
+      { name: "Рачен алат и мерки", isSub: true },
+      { name: "Електроинсталациони материјали", isSub: false },
+      { name: "Прекинувачи и утичници", isSub: true },
+      { name: "Кабли и разводни кутии", isSub: true },
+      { name: "Осигурачи и табли", isSub: true },
+      { name: "Расвета и осветлување", isSub: false },
+      { name: "Водоводни материјали", isSub: false },
+      { name: "Вентили и фитинзи", isSub: true },
+      { name: "Железарија и прицврстување", isSub: false },
+      { name: "Бои и лакови (фабрички)", isSub: false },
+      { name: "Лепаци, силикони и спрејови", isSub: false }
+    ];
+
+    // Можеш да ги замениш или дополниш со твои реални артикли, шифри и цени
     const products = [
       {
-        sku: "ART-001",
+        sku: "47827",
+        name: "Утикач шуко гумиран син 16A",
+        category: "Прекинувачи и утичници",
+        priceNum: 60,
+        priceLabel: "60.00 ден.",
+        stock: "Залиха: ✓",
+        img: "https://placehold.co/140x110/f8fafc/0f172a?text=Utikac+16A",
+        desc: "Издржлив шуко утикач за надворешна и работилничка употреба."
+      },
+      {
+        sku: "47754",
+        name: "Автоматски прекинувач / тајмер 63A",
+        category: "Осигурачи и табли",
+        priceNum: 980,
+        priceLabel: "980.00 ден.",
+        stock: "Залиха: ✓",
+        img: "https://placehold.co/140x110/f8fafc/0f172a?text=Prekinuvac+63A",
+        desc: "Монтажа на DIN шина за контрола и заштита на струјно коло."
+      },
+      {
+        sku: "47715",
+        name: "Кутија за продолжен кабел 3 шуко, бела",
+        category: "Кабли и разводни кутии",
+        priceNum: 260,
+        priceLabel: "260.00 ден.",
+        stock: "Залиха: ✓",
+        img: "https://placehold.co/140x110/f8fafc/0f172a?text=Produzen+3x",
+        desc: "Поликарбонатна кутија со 3 приклучоци за домашна и сервисна употреба."
+      },
+      {
+        sku: "47714",
+        name: "Кутија за продолжен кабел 3 шуко со моталица",
+        category: "Кабли и разводни кутии",
+        priceNum: 830,
+        priceLabel: "830.00 ден.",
+        stock: "Залиха: ✓",
+        img: "https://placehold.co/140x110/f8fafc/0f172a?text=Motalica+3x",
+        desc: "Практична основа за продолжен кабел со моталица за работилница."
+      },
+      {
+        sku: "48102",
         name: "Аголна брусилка 125mm 900W",
-        category: "Алати",
-        price: "3.490 ден.",
-        stock: "На залиха",
-        desc: "Компактна брусилка погодна за сечење и брусење метал и градежни материјали."
+        category: "Електрични алати",
+        priceNum: 3490,
+        priceLabel: "3.490.00 ден.",
+        stock: "Залиха: ✓",
+        img: "https://placehold.co/140x110/f8fafc/0f172a?text=Brusilka",
+        desc: "Компактна брусилка за сечење и брусење метал и градежни материјали."
       },
       {
-        sku: "ART-002",
-        name: "Дигитален мултиметар со заштита",
-        category: "Електрика",
-        price: "1.150 ден.",
-        stock: "На залиха",
-        desc: "Мерење на еднонасочен и наизменичен напон, струја, отпор и континуитет."
-      },
-      {
-        sku: "ART-003",
+        sku: "49210",
         name: "Месинген вентил 1/2 цол",
-        category: "Водовод",
-        price: "420 ден.",
-        stock: "На залиха",
-        desc: "Издржлив вентил за водоводни инсталации со сигурно затворање."
+        category: "Вентили и фитинзи",
+        priceNum: 420,
+        priceLabel: "420.00 ден.",
+        stock: "Залиха: ✓",
+        img: "https://placehold.co/140x110/f8fafc/0f172a?text=Ventil+1/2",
+        desc: "Сигурен вентил за водоводни инсталации со стандарден навој."
       },
       {
-        sku: "ART-004",
-        name: "Акрилна боја за ѕидови 15L",
-        category: "Бои и лакови",
-        price: "2.180 ден.",
-        stock: "На залиха",
-        desc: "Фабрички пакување со добра покривност за внатрешни ѕидови и плафони."
+        sku: "50120",
+        name: "Акрилна боја за внатрешни ѕидови 15L",
+        category: "Бои и лакови (фабрички)",
+        priceNum: 2180,
+        priceLabel: "2.180.00 ден.",
+        stock: "Залиха: ✓",
+        img: "https://placehold.co/140x110/f8fafc/0f172a?text=Boja+15L",
+        desc: "Фабрички спакувана боја за внатрешни ѕидови со добра покривност."
       }
     ];
 
+    let selectedCategory = "Сите категории";
+    let cartMap = {};
+
+    document.getElementById("phoneTopBtn").href = `tel:+${PHONE_DIGITS}`;
+    document.getElementById("phoneTopBtn").textContent = `Повик: ${PHONE_TEXT}`;
+    document.getElementById("contactPhoneText").textContent = PHONE_TEXT;
+    document.getElementById("contactCallBtn").href = `tel:+${PHONE_DIGITS}`;
+
+    document.getElementById("copyPhoneBtn").onclick = () => {
+      navigator.clipboard?.writeText(PHONE_TEXT);
+      alert("Телефонскиот број е копиран.");
+    };
+
+    const categoryMenu = document.getElementById("categoryMenu");
+    const productList = document.getElementById("productList");
+    const contactPanel = document.getElementById("contactPanel");
+    const toolbarSection = document.getElementById("toolbarSection");
+    const breadcrumbBar = document.getElementById("breadcrumbBar");
     const searchInput = document.getElementById("searchInput");
-    const categorySelect = document.getElementById("categorySelect");
-    const catalogGrid = document.getElementById("catalogGrid");
+    const viewModeSelect = document.getElementById("viewModeSelect");
+    const sortBySelect = document.getElementById("sortBySelect");
 
-    const categories = [...new Set(products.map(p => p.category))];
-    categories.forEach(cat => {
-      const opt = document.createElement("option");
-      opt.value = cat;
-      opt.textContent = cat;
-      categorySelect.appendChild(opt);
-    });
+    function showCatalogView() {
+      document.getElementById("tabCatalogBtn").classList.add("active-tab");
+      document.getElementById("tabContactBtn").classList.remove("active-tab");
+      toolbarSection.style.display = "block";
+      productList.style.display = viewModeSelect.value === "grid" ? "grid" : "flex";
+      contactPanel.classList.remove("active");
+      breadcrumbBar.innerHTML = `ВО КАТЕГОРИЈА: <strong>Сите Категории</strong> → <strong id="currentCatLabel">${selectedCategory}</strong>`;
+    }
 
-    function renderProducts() {
+    function showContactView() {
+      document.getElementById("tabContactBtn").classList.add("active-tab");
+      document.getElementById("tabCatalogBtn").classList.remove("active-tab");
+      toolbarSection.style.display = "none";
+      productList.style.display = "none";
+      contactPanel.classList.add("active");
+      breadcrumbBar.innerHTML = `СЕКЦИЈА: <strong>Контакт и локација</strong> · Битола (Новиот пазар)`;
+    }
+
+    document.getElementById("tabCatalogBtn").onclick = showCatalogView;
+    document.getElementById("tabContactBtn").onclick = showContactView;
+
+    function renderCategoryMenu() {
+      categoryMenu.innerHTML = categoryTree.map(c => `
+        <button class="cat-btn ${c.isSub ? "sub" : ""} ${c.name === selectedCategory ? "active" : ""}" data-cat="${c.name}">
+          <span>${c.isSub ? "- " : ""}${c.name}</span>
+          <span>›</span>
+        </button>
+      `).join("");
+
+      categoryMenu.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.dataset.cat;
+          showCatalogView();
+          renderCategoryMenu();
+          renderProductList();
+        });
+      });
+    }
+
+    function renderProductList() {
       const q = searchInput.value.trim().toLowerCase();
-      const selectedCat = categorySelect.value;
+      productList.className = viewModeSelect.value === "grid" ? "product-list grid-mode" : "product-list";
 
-      const filtered = products.filter(p => {
-        const matchesCat = selectedCat === "ALL" || p.category === selectedCat;
-        const matchesText =
+      let items = products.filter(p => {
+        const matchCat = selectedCategory === "Сите категории" || p.category === selectedCategory;
+        const matchText =
           p.name.toLowerCase().includes(q) ||
-          p.desc.toLowerCase().includes(q) ||
-          p.sku.toLowerCase().includes(q);
-        return matchesCat && matchesText;
+          p.sku.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q);
+        return matchCat && matchText;
       });
 
-      if (filtered.length === 0) {
-        catalogGrid.innerHTML = `<div class="empty">Нема пронајдено производи според зададениот филтер.</div>`;
+      const sortVal = sortBySelect.value;
+      if (sortVal === "priceAsc") items.sort((a, b) => a.priceNum - b.priceNum);
+      else if (sortVal === "priceDesc") items.sort((a, b) => b.priceNum - a.priceNum);
+      else if (sortVal === "name") items.sort((a, b) => a.name.localeCompare(b.name, "mk"));
+      else items.sort((a, b) => a.sku.localeCompare(b.sku));
+
+      if (!items.length) {
+        productList.innerHTML = `<div class="row-item">Нема пронајдени артикли.</div>`;
         return;
       }
 
-      catalogGrid.innerHTML = filtered.map(p => {
-        const msg = encodeURIComponent(`Здраво, ме интересира производот: ${p.name} (Шифра: ${p.sku}).`);
-        return `
-          <article class="card">
-            <div>
-              <div class="top-row">
-                <span class="cat">${p.category}</span>
-                <span class="stock">${p.stock}</span>
-              </div>
-              <h2 class="title">${p.name}</h2>
-              <div class="sku">Шифра: ${p.sku}</div>
-              <p class="desc">${p.desc}</p>
+      productList.innerHTML = items.map(p => `
+        <article class="row-item">
+          <img class="item-img" src="${p.img}" alt="${p.name}" />
+          <div>
+            <h2 class="item-name">${p.name}</h2>
+            <p class="item-desc">${p.desc}</p>
+            <div class="item-meta">
+              <span><strong>Шифра:</strong> ${p.sku}</span>
+              <span class="in-stock">${p.stock}</span>
             </div>
-            <div class="bottom-row">
-              <span class="price">${p.price}</span>
-              <a class="btn" href="tel:${CONTACT_PHONE}" onclick="navigator.clipboard?.writeText(decodeURIComponent('${msg}'))">Побарај понуда</a>
+          </div>
+          <div class="item-right">
+            <div class="item-price">Цена: ${p.priceLabel}</div>
+            <div class="order-box">
+              <input class="qty-input" id="qty-${p.sku}" type="number" min="1" value="1" />
+              <button class="add-row-btn" onclick="addQtyToCart('${p.sku}')">+ Додај</button>
             </div>
-          </article>
-        `;
-      }).join("");
+          </div>
+        </article>
+      `).join("");
     }
 
-    searchInput.addEventListener("input", renderProducts);
-    categorySelect.addEventListener("change", renderProducts);
-    renderProducts();
+    window.addQtyToCart = function(sku) {
+      const input = document.getElementById(`qty-${sku}`);
+      const qty = Math.max(1, parseInt(input?.value || "1", 10) || 1);
+      cartMap[sku] = (cartMap[sku] || 0) + qty;
+      refreshCartBadge();
+    };
+
+    window.adjustCartItem = function(sku, delta) {
+      cartMap[sku] = (cartMap[sku] || 0) + delta;
+      if (cartMap[sku] <= 0) delete cartMap[sku];
+      refreshCartBadge();
+      openCartModal();
+    };
+
+    function refreshCartBadge() {
+      const sum = Object.values(cartMap).reduce((acc, v) => acc + v, 0);
+      document.getElementById("cartTotalQty").textContent = sum;
+    }
+
+    function composeOrderMessage() {
+      const entries = Object.entries(cartMap);
+      if (!entries.length) return "Корпата е празна.";
+      const lines = entries.map(([sku, qty]) => {
+        const p = products.find(x => x.sku === sku);
+        return `• ${p ? p.name : sku} [Шифра: ${sku}] × ${qty} (${p ? p.priceLabel : ""})`;
+      });
+      return `Здраво Шурбе Стил, барање за понуда/нарачка:\n${lines.join("\n")}`;
+    }
+
+    function openCartModal() {
+      const box = document.getElementById("cartLines");
+      const entries = Object.entries(cartMap);
+      if (!entries.length) {
+        box.innerHTML = "<p>Немаш додадено артикли во корпата.</p>";
+      } else {
+        box.innerHTML = entries.map(([sku, qty]) => {
+          const p = products.find(x => x.sku === sku);
+          return `
+            <div class="cart-line">
+              <div>
+                <strong>${p ? p.name : sku}</strong><br/>
+                <small>Шифра: ${sku} · ${p ? p.priceLabel : ""}</small>
+              </div>
+              <div>
+                <button onclick="adjustCartItem('${sku}', -1)">-</button>
+                <span style="margin:0 6px;"><strong>${qty}</strong></span>
+                <button onclick="adjustCartItem('${sku}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+      document.getElementById("viberSendBtn").href =
+        `viber://chat?number=%2B${PHONE_DIGITS}&text=${encodeURIComponent(composeOrderMessage())}`;
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    document.getElementById("openCartBtn").onclick = openCartModal;
+    document.getElementById("closeCartBtn").onclick = () =>
+      document.getElementById("cartModal").classList.remove("open");
+
+    document.getElementById("copyListBtn").onclick = () => {
+      navigator.clipboard?.writeText(composeOrderMessage());
+      alert("Листата е копирана.");
+    };
+
+    searchInput.addEventListener("input", renderProductList);
+    viewModeSelect.addEventListener("change", renderProductList);
+    sortBySelect.addEventListener("change", renderProductList);
+
+    renderCategoryMenu();
+    renderProductList();
   </script>
 </body>
 </html>
