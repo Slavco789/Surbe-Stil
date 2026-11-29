@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог на производи</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5a6778;
+      --accent: #0f52ba;
+      --accent-hover: #0b3d8c;
+      --border: #dfe5ee;
+      --ok: #137333;
+      --ok-bg: #e6f4ea;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      background: #111827;
+      color: #fff;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .controls input,
+    .controls select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .controls input {
+      flex: 1 1 260px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      padding-bottom: 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction:甘;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .cat {
+      color: var(--muted);
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .stock {
+      background: var(--ok-bg);
+      color: var(--ok);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+
+    .title {
+      margin: 6px 0 4px;
+      font-size: 17px;
+    }
+
+    .sku {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      margin: 0;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      gap: 8px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .empty {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Онлајн каталог на производи</h1>
+      <p>Преглед на артикли, карактеристики и брз контакт за понуда или нарачка</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Пребарај по назив, опис или шифра..." />
+      <select id="categorySelect">
+        <option value="ALL">Сите категории</option>
+      </select>
+    </div>
+
+    <div id="catalogGrid" class="grid"></div>
+  </main>
+
+  <script>
+    // Замени ги со твои реални артикли, цени и контакт телефон/е-пошта
+    const CONTACT_PHONE = "+38970000000";
+
+    const products = [
+      {
+        sku: "ART-001",
+        name: "Аголна брусилка 125mm 900W",
+        category: "Алати",
+        price: "3.490 ден.",
+        stock: "На залиха",
+        desc: "Компактна брусилка погодна за сечење и брусење метал и градежни материјали."
+      },
+      {
+        sku: "ART-002",
+        name: "Дигитален мултиметар со заштита",
+        category: "Електрика",
+        price: "1.150 ден.",
+        stock: "На залиха",
+        desc: "Мерење на еднонасочен и наизменичен напон, струја, отпор и континуитет."
+      },
+      {
+        sku: "ART-003",
+        name: "Месинген вентил 1/2 цол",
+        category: "Водовод",
+        price: "420 ден.",
+        stock: "На залиха",
+        desc: "Издржлив вентил за водоводни инсталации со сигурно затворање."
+      },
+      {
+        sku: "ART-004",
+        name: "Акрилна боја за ѕидови 15L",
+        category: "Бои и лакови",
+        price: "2.180 ден.",
+        stock: "На залиха",
+        desc: "Фабрички пакување со добра покривност за внатрешни ѕидови и плафони."
+      }
+    ];
+
+    const searchInput = document.getElementById("searchInput");
+    const categorySelect = document.getElementById("categorySelect");
+    const catalogGrid = document.getElementById("catalogGrid");
+
+    const categories = [...new Set(products.map(p => p.category))];
+    categories.forEach(cat => {
+      const opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat;
+      categorySelect.appendChild(opt);
+    });
+
+    function renderProducts() {
+      const q = searchInput.value.trim().toLowerCase();
+      const selectedCat = categorySelect.value;
+
+      const filtered = products.filter(p => {
+        const matchesCat = selectedCat === "ALL" || p.category === selectedCat;
+        const matchesText =
+          p.name.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.sku.toLowerCase().includes(q);
+        return matchesCat && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        catalogGrid.innerHTML = `<div class="empty">Нема пронајдено производи според зададениот филтер.</div>`;
+        return;
+      }
+
+      catalogGrid.innerHTML = filtered.map(p => {
+        const msg = encodeURIComponent(`Здраво, ме интересира производот: ${p.name} (Шифра: ${p.sku}).`);
+        return `
+          <article class="card">
+            <div>
+              <div class="top-row">
+                <span class="cat">${p.category}</span>
+                <span class="stock">${p.stock}</span>
+              </div>
+              <h2 class="title">${p.name}</h2>
+              <div class="sku">Шифра: ${p.sku}</div>
+              <p class="desc">${p.desc}</p>
+            </div>
+            <div class="bottom-row">
+              <span class="price">${p.price}</span>
+              <a class="btn" href="tel:${CONTACT_PHONE}" onclick="navigator.clipboard?.writeText(decodeURIComponent('${msg}'))">Побарај понуда</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    searchInput.addEventListener("input", renderProducts);
+    categorySelect.addEventListener("change", renderProducts);
+    renderProducts();
+  </script>
+</body>
+</html>
